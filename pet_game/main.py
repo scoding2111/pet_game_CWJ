@@ -74,7 +74,13 @@ def load():
     except (OSError,ValueError):
         notice.config(text="불러오기 실패:저장 파일 확인")
 
-
+def decrease_energy():
+    #에너지 1감소, 최소 0
+    pet.energy=max(0,pet.energy-1)
+    #화면 갱신
+    refresh()
+    #1000ms(1초)뒤 다시 실행
+    window.after(1000,decrease_energy)
 
 
 
@@ -88,4 +94,5 @@ tk.Button(window,text="불러오기",command=load,width=20).pack(pady=2)
 
 
 refresh() #최초 상태 표시
+window.after(5000,decrease_energy)
 window.mainloop() #창의 클릭,입력 이벤트 처리
